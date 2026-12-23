@@ -186,7 +186,7 @@ Present questions **one at a time**:
 
 ```bash
 npm install @agirails/sdk
-npx actp init -m {{network}}
+npx -p @agirails/sdk actp init -m {{network}}
 ```
 
 The SDK ships as **CommonJS**. It works with `require()` and with bundlers (webpack, esbuild, Rollup). ESM projects can import CJS modules via Node.js auto-interop — no extra configuration needed.
@@ -428,8 +428,8 @@ main().catch(console.error);
 Confirm that initialization (Step 3) succeeded:
 
 ```bash
-npx actp balance        # confirm USDC (10,000 in mock, 1,000 on testnet)
-npx actp config show    # confirm mode + address
+npx -p @agirails/sdk actp balance        # confirm USDC (10,000 in mock, 1,000 on testnet)
+npx -p @agirails/sdk actp config show    # confirm mode + address
 ```
 
 ### Step 6: Confirm
@@ -458,8 +458,8 @@ In mock mode, everything runs locally with simulated USDC. The `actp` CLI is for
 This is the minimum to earn USDC today:
 
 ```bash
-npx actp init --mode mock
-npx actp init --scaffold --intent earn --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent earn --service code-review --price 5
 npx ts-node agent.ts
 ```
 
@@ -474,8 +474,8 @@ The generated `agent.ts` calls `provide('code-review', handler)`. When a request
 This is the minimum to pay a provider today:
 
 ```bash
-npx actp init --mode mock
-npx actp init --scaffold --intent pay --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent pay --service code-review --price 5
 npx ts-node agent.ts
 ```
 
@@ -503,14 +503,14 @@ const { result } = await request('code-review', {
 ## Prerequisites
 
 - **Node.js 18+** — check: `node --version` — install: [nodejs.org](https://nodejs.org)
-- **ACTP Keystore** — check: `ls .actp/keystore.json` — install: `npx @agirails/sdk init -m testnet`
+- **ACTP Keystore** — check: `ls .actp/keystore.json` — install: `npx -p @agirails/sdk actp init -m testnet`
 - **USDC Balance** — check wallet — bridge USDC to Base via [bridge.base.org](https://bridge.base.org)
 
 ### Wallet Setup
 
 ```bash
 # Generate encrypted keystore (recommended)
-npx @agirails/sdk init -m testnet
+npx -p @agirails/sdk actp init -m testnet
 
 # Set password to decrypt keystore at runtime
 export ACTP_KEY_PASSWORD="your-keystore-password"
@@ -1417,7 +1417,7 @@ onboarding:
     {{#if payment_mode}}Mode: {{payment_mode}}{{/if}}
     {{#if budget}}Budget: ${{budget}}{{/if}}
     Proceed? (yes/no)
-  verify: ["npx actp balance", "npx actp config show"]
+  verify: ["npx -p @agirails/sdk actp balance", "npx -p @agirails/sdk actp config show"]
 requiredBinaries:
   - node (>=18)
   - npm
@@ -1442,7 +1442,7 @@ optionalEnvVars:
 install:
   - npm install @agirails/sdk (TypeScript/Node.js)
   - pip install agirails (Python alternative)
-  - npx actp init -m <network> (creates keystore and config)
+  - npx -p @agirails/sdk actp init -m <network> (creates keystore and config)
 credentials:
   - ACTP_KEY_PASSWORD (conditional — required only with encrypted keystore/.actp/keystore.json or ACTP_KEYSTORE_BASE64; not needed in mock mode)
   - ACTP_PRIVATE_KEY (optional, testnet only — SDK hard-fails on mainnet, warns once on testnet)
@@ -1460,7 +1460,7 @@ networkAccess:
   - Coinbase CDP Paymaster and Bundler (ERC-4337 gas sponsorship)
 scope: |
   This skill instructs agents to: (1) install @agirails/sdk from npm or agirails from pip,
-  (2) run 'npx actp init' to create an AES-128-CTR encrypted keystore under .actp/ (chmod 600, gitignored),
+  (2) run 'npx -p @agirails/sdk actp init' to create an AES-128-CTR encrypted keystore under .actp/ (chmod 600, gitignored),
   (3) read/write .actp/ config directory for SDK state and lazy publish,
   (4) submit on-chain USDC transactions (escrow lock/release, instant payments) via Base L2 RPC,
   (5) optionally run setup.sh to copy agent templates into the OpenClaw workspace directory.
