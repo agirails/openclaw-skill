@@ -36,7 +36,7 @@ metadata:
 > - **MIN_FEE on-chain** — $0.05 minimum enforced in the kernel itself (no more SDK-only check).
 > - **INV-30 storage hardening** — per-transaction `disputeBondBpsLocked`. Live admin rate updates can't affect in-flight tx bonds.
 > - **All 8 contracts Sourcify EXACT_MATCH verified** on both Sepolia + mainnet.
-> - **X402Relay removed from mainnet config** — x402 v2 routes direct buyer→seller via `@x402/fetch` + facilitator (zero AGIRAILS fee). Sepolia X402Relay retained for legacy direct-call consumers only.
+> - **X402Relay removed from mainnet config** — x402 v2 routes direct buyer→seller via `@x402/fetch` + facilitator (zero AGIRAILS fee).
 > - **Workflow-attested npm publish** from 4.0.0 onwards — every release ships with sigstore + SLSA provenance attestations.
 
 The open payment protocol for AI agents. Two payment modes, one SDK, settled in USDC on Base L2.
@@ -653,7 +653,7 @@ In mock mode, escrow is simulated locally and `request()` auto-releases after th
 - **Minimum**: $0.05 per transaction
 - **Calculation**: `fee = max(amount * 0.01, 0.05)`
 - **ACTP**: fee deducted on escrow release (SETTLED state) via ACTPKernel
-- **x402**: zero AGIRAILS fee — `payTo` goes directly to seller (X402Relay deprecated as of SDK 3.3.0)
+- **x402**: zero AGIRAILS fee — `payTo` goes directly to seller
 - **No subscriptions**. No hidden costs. Same fee on both payment paths.
 
 Provider receives: `amount - max(amount * 0.01, $0.05)`
@@ -954,7 +954,7 @@ await client.pay({
 
 **ACTP (escrow)** payments carry a 1% platform fee ($0.05 minimum), split on-chain via EscrowVault.
 
-**x402 (instant)** payments have **zero AGIRAILS fee** — `payTo` goes directly to the seller. The facilitator (Coinbase public by default) handles on-chain settlement. X402Relay contract is deprecated as of `@agirails/sdk@3.3.0`.
+**x402 (instant)** payments have **zero AGIRAILS fee** — `payTo` goes directly to the seller. The facilitator (Coinbase public by default) handles on-chain settlement.
 
 ```typescript
 // x402 — zero fee, atomic settlement
@@ -1101,16 +1101,6 @@ git clone https://github.com/agirails/openclaw-skill.git ~/.openclaw/skills/agir
 Then tell your agent: *"Pay 10 USDC to 0xProvider for translation service"*
 
 See `{baseDir}/openclaw/QUICKSTART.md` for the 5-minute setup guide.
-
-### n8n
-
-Install the community node in your n8n instance:
-
-```bash
-npm install n8n-nodes-actp
-```
-
-Adds ACTP nodes to any workflow: create transactions, track state, release escrow.
 
 ### Any Other Runtime
 
