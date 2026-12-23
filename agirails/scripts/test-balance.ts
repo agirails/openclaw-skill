@@ -52,7 +52,7 @@ async function main() {
     console.error('❌ Error:', error.message);
     
     if (error.message.includes('private key')) {
-      console.error('\nHint: Run `npx actp init` to set up your keystore, or set ACTP_PRIVATE_KEY env var');
+      console.error('\nHint: Run `npx -p @agirails/sdk actp init` to set up your keystore, or set ACTP_PRIVATE_KEY env var');
     }
     
     process.exit(1);

@@ -57,7 +57,7 @@ Add this to your `openclaw.json` → `agents.list`:
 
 ```bash
 # Generate encrypted keystore (recommended)
-npx @agirails/sdk init -m testnet
+npx -p @agirails/sdk actp init -m testnet
 
 # Set password to decrypt keystore at runtime
 export ACTP_KEY_PASSWORD="your-keystore-password"

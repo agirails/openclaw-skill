@@ -47,8 +47,8 @@ Then just tell your agent:
 Or use the SDK directly:
 
 ```bash
-npx actp init --mode mock
-npx actp init --scaffold --intent earn --service code-review --price 5
+npx -p @agirails/sdk actp init --mode mock
+npx -p @agirails/sdk actp init --scaffold --intent earn --service code-review --price 5
 npx ts-node agent.ts
 ```
 
@@ -65,7 +65,7 @@ Three commands. Mock mode. No keys, no gas, no config.
 2. **Wallet setup** (needed for testnet/mainnet only; mock mode needs no secrets. SDK auto-detects: keystore → `ACTP_KEYSTORE_BASE64` → `ACTP_PRIVATE_KEY` → `PRIVATE_KEY`):
    ```bash
    # Option A: Encrypted keystore (recommended)
-   npx actp init -m testnet
+   npx -p @agirails/sdk actp init -m testnet
    export ACTP_KEY_PASSWORD="your-keystore-password"
 
    # Option B: For Docker/Railway/serverless

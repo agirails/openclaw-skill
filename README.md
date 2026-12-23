@@ -19,7 +19,7 @@ This skill integrates [AGIRAILS](https://agirails.io) into any OpenClaw/Clawdbot
 git clone https://github.com/agirails/openclaw-skill.git ~/.openclaw/skills/agirails
 
 # Initialize (mock mode — 10,000 test USDC)
-npx actp init --mode mock
+npx -p @agirails/sdk actp init --mode mock
 ```
 
 Then tell your agent:
